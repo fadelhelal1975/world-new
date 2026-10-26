@@ -1,0 +1,52 @@
+services:
+  hub:
+    build:
+      context: ../..
+      dockerfile: hub/deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      PL_HUB_DB: /data/hub.db
+      PL_TRUST_PROXY: "1"
+      PORT: "8080"
+      # Public STUN list (comma separated) and optional coturn REST credentials.
+      STUN_URLS: ${STUN_URLS:-stun:stun.l.google.com:19302,stun:stun.cloudflare.com:3478}
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+      TURN_TTL: ${TURN_TTL:-3600}
+      # Optional: FCM service account JSON for ringing a closed Android app.
+      FCM_SERVICE_ACCOUNT: ${FCM_SERVICE_ACCOUNT:-}
+      # Optional: restrict browser origins that may call the HTTP API.
+      PL_ALLOWED_ORIGINS: ${PL_ALLOWED_ORIGINS:-}
+    volumes:
+      - hubdata:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on:
+      - hub
+  # Optional TURN relay for symmetric NAT / mobile CGNAT. Enable with:
+  #   cp coturn.conf.example coturn.conf && docker compose --profile turn up -d
+  coturn:
+    image: coturn/coturn:4.6.2
+    profiles: ["turn"]
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn.conf:/etc/coturn.conf:ro
+    command: ["-c", "/etc/coturn.conf"]
+volumes:
+  hubdata:
+  caddydata:

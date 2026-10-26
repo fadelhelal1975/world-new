@@ -1,0 +1,15 @@
+{
+  "name": "persistlink-dev-tests",
+  "private": true,
+  "version": "2.1.2",
+  "description": "Static and jsdom checks for the PersistLink web UIs (the app itself runs in WebView2 / Android WebView)",
+  "scripts": {
+    "test:client": "node tools/test_client.js",
+    "test:ui": "node tools/ui_check.js && node tools/ui_check.js android/src/assets/www/index.html android/src/assets/www/m.js",
+    "test": "python tools/run_all_tests.py",
+    "test:static": "python tools/run_all_tests.py --no-dom"
+  },
+  "devDependencies": {
+    "jsdom": "^30.1.3"
+  }
+}

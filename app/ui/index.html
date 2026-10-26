@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0b10">
+<title>sawa — مكالمات ودعم بخصوصية</title>
+<link rel="stylesheet" href="/ui/style.css">
+<link rel="stylesheet" href="/ui/theme.css">
+<script src="/ui/theme.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5"/><path d="M7.2 17.8 5.7 19.3a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 4.9 0"/><path d="M16.8 6.2 18.3 4.7a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-4.9 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.6 9 3l1.8 4.2-2 1.5a14 14 0 0 0 6.5 6.5l1.5-2L21 15l-.6 2.6c-.3 1.4-1.5 2.4-3 2.4C10 20 4 14 4 6.6c0-1.5 1-2.7 2.4-3Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.5-3.6 3-5.6 6.2-5.6s5.7 2 6.2 5.6"/><path d="M16 5.4a3 3 0 0 1 0 5.2M17.5 14.6c2.3.4 3.6 2.2 4 5.4"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.3"/><path d="M2.8 20c.5-3.7 3-5.7 6.2-5.7 1.3 0 2.5.3 3.4 1"/><path d="M18 8v6M15 11h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.4c0 4.6-3.2 8.2-8 9.8-4.8-1.6-8-5.2-8-9.8V6Z"/><path d="m8.5 11.8 2.3 2.3 4.8-4.8"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.5 2.6A7.7 7.7 0 0 0 6.9 6.6l-2.3-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.7 7.7 0 0 0 2.6 1.5l.5 2.6h4l.5-2.6a7.7 7.7 0 0 0 2.6-1.5l2.3 1 2-3.4Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14.5 14.5h3v3h-3zM20 14.5h1v1h-1zM14.5 20h1v1h-1zM19 19h2v2h-2z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="m9 8.5 5 3-5 3Z"/><path d="M8 20.5h8"/></symbol>
+  <symbol id="i-screen-off" viewBox="0 0 24 24"><path d="M4 4 20 20"/><path d="M10 4h9.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H10"/><path d="M2.5 6v8.5a2 2 0 0 0 2 2H6"/><path d="M8 20.5h8"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M9 21.5h6"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M4 4 20 20"/><path d="M15 10.5V5.5a3 3 0 0 0-5.7-1.3M9 9.5v4a3 3 0 0 0 4.6 2.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 10.4 5.2M12 18v3.5M9 21.5h6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="i-cam-off" viewBox="0 0 24 24"><path d="M4 4 20 20"/><path d="M10 6h3.5a2.5 2.5 0 0 1 2.5 2.5v1"/><path d="M2.5 8.5v7a2.5 2.5 0 0 0 2.5 2.5h8c.5 0 1-.1 1.4-.4M15.5 10.5l5-3v9l-3-1.8"/></symbol>
+  <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M3 15.5c5-4.5 13-4.5 18 0l-2.2 3c-.4.6-1.2.7-1.8.3l-2.5-1.7a1.4 1.4 0 0 1-.6-1.4l.3-1.5a15 15 0 0 0-4.4 0l.3 1.5c.1.6-.1 1.2-.6 1.4L7 19c-.6.4-1.4.3-1.8-.3Z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14 14 10"/><path d="m8.5 17.5-1.3 1.3a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 4.9 0"/><path d="m15.5 6.5 1.3-1.3a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-4.9 0"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.8 5.8 12.4 12.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.9 13h9.2l.9-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a14 14 0 0 1 18 0M6.5 13.5a9 9 0 0 1 11 0M10 17a4.5 4.5 0 0 1 4 0"/><circle cx="12" cy="20" r="1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h7l5 5v14H6z"/><path d="M13 2.5v5h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A2 2 0 0 1 5 4.5h4l2 2.5h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4.5 4.5L12 4l4.5 4.5"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M18 8l4 4-4 4M22 12H10"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></symbol>
+</svg>
+
+<!-- First run: two steps, no server address needed when the build ships one. -->
+<div id="onboarding" class="onboarding" hidden>
+  <div class="onboard-art" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="onboard-card">
+    <div class="brand-lg">
+      <span class="logo-badge"><img src="logo.png" alt="sawa"></span>
+      <div><h1>sawa</h1><p>مكالمات ودعم بخصوصية، بلا حساب بريد ولا رقم هاتف.</p></div>
+    </div>
+    <div id="ob-step-1">
+      <label class="field"><span>اسمك</span><input id="ob-name" maxlength="40" placeholder="مثال: أحمد" autocomplete="name"></label>
+      <div id="ob-server-row" hidden>
+        <label class="field"><span>عنوان الخادم</span><input id="ob-server" dir="ltr" placeholder="https://hub.example.com" autocomplete="off" spellcheck="false"></label>
+        <button id="ob-server-help" class="link" type="button">لماذا أحتاج عنواناً؟</button>
+      </div>
+      <button id="ob-create" class="btn primary wide">إنشاء حسابي</button>
+      <div id="ob-msg" class="msg" role="status"></div>
+      <div class="or"><span>أو</span></div>
+      <details class="restore">
+        <summary>لديّ رمز استعادة</summary>
+        <label class="field"><span>رمز الاستعادة أو رمز الجهاز</span><textarea id="ob-restore" rows="2" dir="ltr" placeholder="PLA1… / PLA2…" spellcheck="false"></textarea></label>
+        <div id="ob-pin-row" hidden><label class="field"><span>رمز PIN</span><input id="ob-pin" type="password" inputmode="numeric" dir="ltr" autocomplete="off"></label></div>
+        <button id="ob-restore-go" class="btn ghost wide">استعادة الحساب</button>
+      </details>
+      <button id="ob-skip" class="link" style="display:block;margin:14px auto 0;text-align:center" type="button">استخدام الدعم عن بُعد فقط، بدون حساب</button>
+      <p class="fineprint"><svg class="i"><use href="#i-shield"/></svg> لا يُخزَّن رقمك على أي خادم بريد أو هاتف. نحفظ على هذا الجهاز فقط الرقم ومفتاح الحساب.</p>
+    </div>
+    <div id="ob-step-2" hidden>
+      <div class="welcome-line"><span class="ok-badge"><svg class="i"><use href="#i-check"/></svg></span> تم إنشاء حسابك</div>
+      <div class="num-card">
+        <span class="avatar" id="ob-avatar">PL</span>
+        <div><strong id="ob-me-name">—</strong><span class="num" id="ob-number" dir="ltr">—</span></div>
+      </div>
+      <p class="muted">شارك رقمك مع من تثق به. يمكنك أيضاً إظهار رمز QR ليضيفوك بلمسة.</p>
+      <button id="ob-show-qr" class="btn ghost wide"><svg class="i"><use href="#i-qr"/></svg> عرض رمز QR الخاص بي</button>
+      <button id="ob-done" class="btn primary wide">ابدأ الاستخدام</button>
+      <button id="ob-backup" class="link" type="button">احفظ رمز استعادة محمياً بـ PIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- App shell -->
+<div id="shell" class="shell" hidden>
+  <aside class="rail">
+    <div class="brand">
+      <span class="logo-badge small"><img src="logo.png" alt="sawa"></span>
+      <div class="brand-text"><strong>sawa</strong><span>خصوصية أولاً</span></div>
+    </div>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <button data-view="calls" class="active"><svg class="i"><use href="#i-phone"/></svg><span>المكالمات</span><b class="nav-dot" id="nav-calls-dot" hidden></b></button>
+      <button data-view="messages"><svg class="i"><use href="#i-chat"/></svg><span>الرسائل</span><b class="nav-dot" id="nav-msgs-badge" hidden>0</b></button>
+      <button data-view="contacts"><svg class="i"><use href="#i-users"/></svg><span>جهات الاتصال</span></button>
+      <button data-view="support"><svg class="i"><use href="#i-monitor"/></svg><span>الدعم عن بُعد</span></button>
+      <button data-view="files"><svg class="i"><use href="#i-download"/></svg><span>الملفات</span></button>
+      <button data-view="settings"><svg class="i"><use href="#i-settings"/></svg><span>الإعدادات</span></button>
+    </nav>
+    <div class="rail-foot">
+      <div id="net-pill" class="net-pill offline" title="حالة الاتصال بالخادم"><span class="dot"></span><span id="net-text">غير متصل</span></div>
+      <button id="me-chip" class="me-chip" type="button">
+        <span class="avatar sm" id="me-avatar">PL</span>
+        <span class="me-chip-text"><strong id="me-name">—</strong><small id="me-number" dir="ltr">—</small></span>
+        <svg class="i"><use href="#i-more"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="page-heading"><h1 id="page-title">المكالمات</h1><p id="page-sub" class="muted">اتصل بمن تثق به</p></div>
+      <div class="top-actions">
+        <button id="btn-panic" class="btn danger" title="إنهاء كل المكالمات والمشاركة فوراً (Ctrl+Shift+X)"><svg class="i"><use href="#i-shield"/></svg><span>إنهاء الكل</span></button>
+        <button id="btn-new-call" class="btn primary"><svg class="i"><use href="#i-plus"/></svg><span>مكالمة جديدة</span></button>
+        <button id="btn-add-contact-top" class="btn icon" title="إضافة جهة اتصال"><svg class="i"><use href="#i-user-plus"/></svg></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- CALLS -->
+      <section id="view-calls" class="view active">
+        <div class="calls-grid">
+          <div class="panel identity-panel">
+            <div class="identity">
+              <span class="avatar xl" id="identity-avatar">PL</span>
+              <div class="identity-text"><h2 id="identity-name">—</h2><span class="num" id="identity-number" dir="ltr">—</span>
+                <span class="state-line"><span class="dot" id="identity-dot"></span><span id="identity-state">جارٍ الاتصال بالخادم…</span></span></div>
+            </div>
+            <div class="identity-actions">
+              <button id="btn-myqr" class="btn ghost"><svg class="i"><use href="#i-qr"/></svg> رمز QR</button>
+              <button id="btn-copy-number" class="btn ghost"><svg class="i"><use href="#i-copy"/></svg> نسخ الرقم</button>
+            </div>
+          </div>
+          <div class="panel quick-panel">
+            <div class="panel-head"><div><h3>اتصال سريع</h3><p class="muted small">جهات اتصالك الجاهزة</p></div><button class="link" data-view="contacts">الكل</button></div>
+            <div id="quick-contacts" class="quick-strip"></div>
+          </div>
+          <div class="panel log-panel">
+            <div class="panel-head"><div><h3>آخر المكالمات</h3><p class="muted small">سجل محلي لا يغادر هذا الجهاز</p></div><span class="head-links"><button id="clear-log" class="link">مسح</button></span></div>
+            <div id="calllog" class="list"></div>
+          </div>
+          <div class="panel tip-panel">
+            <div class="tip-icon"><svg class="i"><use href="#i-shield"/></svg></div>
+            <div><h3>مكالمات مشفّرة طرفاً لطرف</h3><p>الصوت والفيديو والملفات تنتقل مباشرة بينك وبين الطرف الآخر. الخادم يوجّه الرنين فقط، ولا يرى المحتوى.</p>
+              <button id="btn-safety-info" class="link">كيف أتحقق من الأمان؟</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTS -->
+      <!-- MESSAGES -->
+      <section id="view-messages" class="view">
+        <div class="msgs">
+          <div class="panel msgs-list">
+            <div class="panel-head"><div><h3>المحادثات</h3><p class="muted small">محفوظة على هذا الجهاز فقط</p></div><button id="msg-clear" class="link">حذف الكل</button></div>
+            <div id="msg-list" class="list"></div>
+            <p id="msg-empty" class="muted small" hidden>أضف جهة اتصال لتبدأ محادثة.</p>
+          </div>
+          <div class="panel msgs-thread empty" id="msg-pane">
+            <div class="msgs-head">
+              <div class="grow"><strong id="msg-title">اختر محادثة</strong><span id="msg-safety" class="muted small" dir="ltr"></span></div>
+              <button id="msg-video" class="btn ghost icon" title="مكالمة فيديو" aria-label="مكالمة فيديو" hidden><svg class="i"><use href="#i-video"/></svg></button><button id="msg-call" class="btn ghost icon" title="مكالمة صوتية" aria-label="مكالمة صوتية" hidden><svg class="i"><use href="#i-phone"/></svg></button><button id="msg-del" class="btn ghost sm" hidden>حذف</button>
+            </div>
+            <div id="msg-log" class="chat-log" role="log" aria-live="polite"></div>
+            <form id="msg-form" class="chat-form" autocomplete="off" hidden>
+              <textarea id="msg-input" rows="1" maxlength="2000" placeholder="اكتب رسالة…" dir="auto"></textarea>
+              <button id="msg-send" class="btn primary sm" type="submit">إرسال</button>
+            </form>
+            <p class="muted small msgs-note">مشفّرة طرفاً لطرف. الخادم يحفظ نصاً مشفّراً فقط ريثما يستلمه الطرف الآخر ثم يحذفه.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-contacts" class="view">
+        <div class="contacts-grid">
+          <div class="panel">
+            <div class="panel-head wrap">
+              <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="contact-search" placeholder="ابحث بالاسم أو الرقم…"></div>
+              <button id="btn-add-contact" class="btn primary"><svg class="i"><use href="#i-user-plus"/></svg> إضافة</button>
+            </div>
+            <div class="count-line"><span id="contact-count">0</span> جهة اتصال</div>
+            <div id="contacts" class="list contacts-list"></div>
+            <div id="contacts-empty" class="empty" hidden>
+              <div class="empty-icon"><svg class="i"><use href="#i-users"/></svg></div>
+              <h3>لا توجد جهات اتصال بعد</h3>
+              <p>أضف شخصاً برقمه أو امسح رمز QR الخاص به.</p>
+              <button class="btn primary" id="empty-add">إضافة أول جهة</button>
+            </div>
+          </div>
+          <div class="panel side-panel">
+            <h3>بطاقتي</h3>
+            <div class="mini-card">
+              <span class="avatar lg" id="card-avatar">PL</span>
+              <strong id="card-name">—</strong><span class="num" id="card-number" dir="ltr">—</span>
+              <div id="my-qr" class="qr-box"><span class="muted small">جارٍ التحميل…</span></div>
+              <button id="btn-share-contact" class="btn primary wide"><svg class="i"><use href="#i-qr"/></svg> مشاركة بطاقتي</button>
+              <p class="fineprint">يفتح رمز QR صفحة إضافة فورية: يمسحه الطرف الآخر فيضيفك دون كتابة رقم.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPPORT -->
+      <section id="view-support" class="view">
+        <div class="support-grid">
+          <div class="panel support-card">
+            <div class="support-icon"><svg class="i"><use href="#i-monitor"/></svg></div>
+            <h2>امنح الدعم لهذا الحاسوب</h2>
+            <p class="muted">اعرض شاشتك أو تحكّم بجهازك مع شخص تثق به. أنت تتحكم دائماً بما هو مسموح، ويمكنك الإيقاف في أي لحظة.</p>
+            <div class="support-buttons">
+              <button id="share-start" class="btn primary"><svg class="i"><use href="#i-screen"/></svg> بدء مشاركة الشاشة</button>
+              <button id="call-start" class="btn ghost"><svg class="i"><use href="#i-phone"/></svg> دعم بدون شاشة</button>
+            </div>
+            <div id="share-box" class="share-box" hidden>
+              <div class="share-head"><span class="pulse-dot"></span><div><strong id="share-state">…</strong><p class="muted small" id="share-wait"></p></div><button id="share-invite" class="btn ghost sm"><svg class="i"><use href="#i-share"/></svg> مشاركة</button><button id="share-stop" class="btn danger sm">إيقاف</button></div>
+              <div id="share-lan-wrap" hidden>
+                <div class="code-label"><svg class="i"><use href="#i-wifi"/></svg> رمز الشبكة المحلية <span class="muted small">فوري على نفس الواي فاي</span></div>
+                <div class="code-row"><input id="share-code-lan" readonly dir="ltr"><button id="share-copy-lan" class="btn icon" title="نسخ"><svg class="i"><use href="#i-copy"/></svg></button></div>
+                <div id="share-qr-lan" class="qr-box"></div>
+              </div>
+              <div id="share-code-wrap" hidden>
+                <div class="code-label"><svg class="i"><use href="#i-globe"/></svg> <span id="share-label">رمز الإنترنت</span> <span class="muted small">من أي مكان</span></div>
+                <div class="code-row"><input id="share-code" readonly dir="ltr"><button id="share-copy" class="btn icon" title="نسخ"><svg class="i"><use href="#i-copy"/></svg></button></div>
+                <div id="share-qr" class="qr-box"></div>
+                <p class="fineprint">يمسح الطرف الآخر الرمز من تطبيق الهاتف أو يلصقه في بطاقة «اتصل بجهاز».</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel support-card">
+            <div class="support-icon alt"><svg class="i"><use href="#i-link"/></svg></div>
+            <h2>اتصل بجهاز آخر</h2>
+            <p class="muted">الصق رمز الاتصال الذي يبدأ بـ PL1، أو امسحه بكاميرا الهاتف من شاشة الحاسوب.</p>
+            <label class="field"><span>رمز الاتصال</span><textarea id="connect-code" rows="2" dir="ltr" placeholder="PL1...." spellcheck="false"></textarea></label>
+            <div class="row gap"><button id="connect-go" class="btn primary"><svg class="i"><use href="#i-phone"/></svg> اتصال</button><button id="connect-paste" class="btn ghost">لصق</button></div>
+            <div id="connect-msg" class="msg" role="status"></div>
+            <div id="recent-devices" class="recent" hidden><span class="muted small">آخر جهاز</span><button id="recent-device" class="recent-btn"></button></div>
+            <div class="security-note"><svg class="i"><use href="#i-lock"/></svg><p>لن يظهر رمز الاتصال إلا لمن تعطيه إياه. كل مشاركة جديدة تولّد سراً جديداً بلا نهاية.</p></div>
+          </div>
+        </div>
+        <div class="panel support-foot">
+          <div><svg class="i"><use href="#i-info"/></svg><strong>الفرق بين المكالمة والدعم</strong></div>
+          <p>المكالمة تنقل الصوت والفيديو فقط. «الدعم» يضيف مشاركة الشاشة أو التحكم، ويظهر للطرف الآخر ما هو مسموح ويمكنك سحبه فوراً.</p>
+        </div>
+      </section>
+
+      <!-- FILES -->
+      <section id="view-files" class="view">
+        <div class="segmented" role="tablist">
+          <button class="seg active" data-file-tab="transfers">نقل الملفات</button>
+          <button class="seg" data-file-tab="downloads">التحميلات</button>
+        </div>
+        <div id="file-tab-transfers" class="panel">
+          <div class="panel-head"><div><h3>الملفات أثناء الجلسة</h3><p class="muted small">اسحب الملفات إلى نافذة التطبيق أو أرسلها من الجلسة</p></div></div>
+          <div id="transfers-page" class="list"></div>
+          <div id="drop-zone" class="drop-zone"><svg class="i"><use href="#i-upload"/></svg><span>أفلت الملفات هنا لإرسالها</span></div>
+        </div>
+        <div id="file-tab-downloads" class="panel" hidden>
+          <div class="panel-head"><div><h3>مدير التحميلات</h3><p class="muted small">روابط http/https، مع استئناف بعد الانقطاع</p></div><button id="dl-open" class="btn ghost"><svg class="i"><use href="#i-folder"/></svg> المجلد</button></div>
+          <div class="url-row"><input id="dl-url" dir="ltr" placeholder="https://example.com/file.zip"><button id="dl-add" class="btn primary">تحميل</button></div>
+          <div id="dl-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="settings-grid">
+          <div class="panel">
+            <h3>الملف الشخصي</h3>
+            <div class="profile-row"><span class="avatar lg" id="set-avatar">PL</span><div><strong id="set-name-label">—</strong><span class="num" id="set-number" dir="ltr">—</span></div></div>
+            <label class="field"><span>الاسم الظاهر لجهات اتصالك</span><div class="row gap"><input id="set-name" maxlength="40"><button id="set-name-save" class="btn primary">حفظ</button></div></label>
+            <div id="set-name-msg" class="msg"></div>
+          </div>
+
+          <div class="panel">
+            <h3>الأمان</h3>
+            <div class="setting-row"><div><strong>رمز استعادة محمي</strong><p class="muted small">يرجّع رقمك على جهاز جديد بعد إدخال PIN.</p></div><button id="btn-backup" class="btn ghost">إنشاء</button></div>
+            <div class="setting-row"><div><strong>تسجيل خروج الأجهزة الأخرى</strong><p class="muted small">يولّد مفتاحاً جديداً ويبطل النسخ القديمة.</p></div><button id="btn-rotate" class="btn ghost">تنفيذ</button></div>
+            <div class="setting-row"><div><strong>المكالمات من غير المعروفين</strong><p class="muted small">إن أُغلق، تُرفض مكالمات الأرقام غير المحفوظة.</p></div><label class="switch"><input type="checkbox" id="pref-unknown" checked><span></span></label></div>
+            <div class="setting-row"><div><strong>إشعارات الرنين</strong><p class="muted small">إظهار شاشة المكالمة الواردة.</p></div><label class="switch"><input type="checkbox" id="pref-ring" checked><span></span></label></div>
+            <div class="setting-row"><div><strong>المظهر</strong><p class="muted small">داكن، فاتح، أو حسب إعداد الجهاز.</p></div><select id="pref-theme" style="width:auto"><option value="dark">داكن</option><option value="light">فاتح</option><option value="auto">تلقائي</option></select></div>
+            <div class="setting-row"><div><strong>الوضع البسيط</strong><p class="muted small">أزرار وخطوط أكبر، وتفاصيل أقل.</p></div><label class="switch"><input type="checkbox" id="pref-simple"><span></span></label></div>
+            <label class="field"><span>نغمة الرنين</span><select id="set-ringtone">
+              <option value="persistlink">sawa — نغمة هادئة</option>
+              <option value="reach">Always Within Reach — مقطع</option>
+              <option value="classic">كلاسيكية (نغمتان)</option>
+            </select></label>
+            <button id="test-ringtone" class="btn ghost" style="margin:0 0 10px">تجربة النغمة</button>
+            <div class="setting-row"><div><strong>أصوات الإشعارات</strong><p class="muted small">عند وصول ملف أو مكالمة فائتة.</p></div><label class="switch"><input type="checkbox" id="pref-notify" checked><span></span></label></div>
+            <label class="field"><span>نغمة الإشعارات</span><select id="set-notifytone">
+              <option value="persistlink">sawa — نغمة قصيرة</option>
+              <option value="gentle">The Gentle Note — مقطع</option>
+              <option value="silent">صامت</option>
+            </select></label>
+            <button id="test-notifytone" class="btn ghost" style="margin:0 0 10px">تجربة الإشعار</button>
+            <input id="me-backup" type="hidden" readonly>
+            <div id="hub-me" hidden><input id="me-id" readonly><span id="me-state"></span></div>
+          </div>
+
+          <div class="panel">
+            <h3>الشبكة</h3>
+            <div class="setting-row"><div><strong>الخادم</strong><p class="muted small" id="server-state" dir="ltr">—</p></div><button id="btn-server" class="btn ghost">تغيير</button></div>
+            <div class="setting-row"><div><strong>اتصال الوسائط</strong><p class="muted small" id="turn-state">STUN فقط</p></div><span class="badge" id="turn-badge">أساسي</span></div>
+            <div class="setting-row"><div><strong>بطاقة إعداد الهاتف</strong><p class="muted small">QR يضبط عنوان الخادم على هاتفك.</p></div><button id="btn-server-qr" class="btn ghost">عرض</button></div>
+            <div class="setting-row"><div><strong>تشخيص الاتصال</strong><p class="muted small">تقرير بلا أسرار لمشاركته عند طلب الدعم.</p></div><button id="btn-diag" class="btn ghost">تقرير</button></div>
+            <div class="setting-row"><div><strong>رمز الشبكة المحلية</strong><p class="muted small">شارك على نفس الواي فاي دون إنترنت.</p></div><label class="switch"><input type="checkbox" id="set-lan" checked><span></span></label></div>
+            <label class="field"><span>طريقة الوصول للدعم</span><select id="set-access"><option value="internet">الإنترنت (نفق آمن)</option><option value="lan">الشبكة المحلية فقط</option></select></label>
+            <label class="field"><span>كلمة مرور الدعم الثابتة (اختياري)</span><input id="set-password" type="password" dir="ltr" placeholder="اتركها فارغة لسرّ عشوائي لكل مشاركة"></label>
+            <label class="field"><span>اتصالات التحميل المتوازية</span><input id="set-conns" type="number" min="1" max="16"></label>
+            <div class="row gap"><button id="set-save" class="btn primary">حفظ الإعدادات</button><span id="set-msg" class="msg"></span></div>
+          </div>
+
+          <div class="panel">
+            <h3>الملفات والمجلدات</h3>
+            <div class="folder-grid">
+              <button data-open="share" class="folder-btn"><svg class="i"><use href="#i-share"/></svg><span>مجلد المشاركة</span></button>
+              <button data-open="received" class="folder-btn"><svg class="i"><use href="#i-download"/></svg><span>الملفات المستلمة</span></button>
+              <button data-open="incoming" class="folder-btn"><svg class="i"><use href="#i-file"/></svg><span>الملفات القادمة</span></button>
+              <button data-open="downloads" class="folder-btn"><svg class="i"><use href="#i-folder"/></svg><span>التحميلات</span></button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><strong>اختبر جهازي</strong><p class="muted small">قبل المكالمة: ميكروفون وسماعة وكاميرا وخادم</p></div></div>
+            <div id="device-test"></div>
+          </div>
+
+          <div class="panel about-panel">
+            <div class="about-head"><span class="logo-badge small"><img src="logo.png" alt="sawa"></span><div><strong>sawa</strong><span class="muted small" id="version">الإصدار 2.1.2</span><span class="muted small">sawacod</span></div></div>
+            <p class="muted small">مكالمات صوت وفيديو، مشاركة شاشة ودعم عن بعد، وملفات مباشرة بين الأجهزة. لا إعلانات، لا تتبع، ولا حساب بريد.</p>
+            <button id="btn-advanced" class="link">إعدادات متقدمة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SESSION / LIVE CALL -->
+      <section id="view-session" class="view session-view">
+        <header class="session-bar">
+          <button id="session-back" class="btn icon" title="رجوع"><svg class="i"><use href="#i-back"/></svg></button>
+          <div class="session-meta"><strong id="session-peer">جلسة</strong><span id="session-sub" class="muted small"></span></div>
+          <div class="session-pills"><span id="safety" class="pill safety" hidden></span><span id="qual" class="pill qual" hidden></span><span id="stat" class="pill"></span></div>
+          <div class="session-actions"><button id="session-side-toggle" class="btn icon" title="الملفات"><svg class="i"><use href="#i-folder"/></svg></button><button id="fullscreen" class="btn icon" title="ملء الشاشة"><svg class="i"><use href="#i-screen"/></svg></button><button id="disconnect" class="btn danger sm">إنهاء</button></div>
+        </header>
+        <div class="session-body">
+          <div id="stage">
+            <video id="screen" autoplay playsinline muted tabindex="0"></video>
+            <canvas id="fallback" hidden tabindex="0"></canvas>
+            <div id="stage-msg" class="stage-msg"></div>
+            <video id="cam-remote" class="pip" autoplay playsinline hidden></video>
+            <video id="cam-local" class="pip small" autoplay playsinline muted hidden></video>
+            <div id="host-panel" class="host-panel" hidden>
+              <div class="banner" id="host-banner">لا يوجد متصل حالياً</div>
+              <div class="banner-actions">
+                <label class="switch"><input type="checkbox" id="host-allow-control" checked><span></span> التحكم</label>
+                <label class="switch"><input type="checkbox" id="host-allow-files" checked><span></span> الملفات</label>
+                <button id="screen-toggle" class="btn ghost sm">أوقف مشاركة الشاشة</button>
+                <button id="host-stop" class="btn danger sm">إنهاء المشاركة</button>
+              </div>
+            </div>
+            <div id="call-hud" class="call-hud" hidden>
+              <div class="call-top">
+                <span class="avatar xl" id="call-avatar">PL</span>
+                <strong id="call-name">—</strong>
+                <span class="num" id="call-num" dir="ltr">—</span>
+                <span id="call-state" class="call-state">جارٍ الاتصال…</span>
+                <span id="call-timer" class="call-timer" dir="ltr">00:00</span>
+              </div>
+              <div class="call-controls">
+                <button id="c-mic" class="round-btn" title="الميكروفون"><svg class="i"><use href="#i-mic"/></svg><span>صوت</span></button>
+                <button id="c-cam" class="round-btn" title="الكاميرا"><svg class="i"><use href="#i-cam"/></svg><span>كاميرا</span></button>
+                <button id="c-chat" class="round-btn" title="دردشة"><svg class="i"><use href="#i-chat"/></svg><span>دردشة</span><b id="c-chat-badge" class="chat-badge" hidden>0</b></button>
+                <button id="c-screen" class="round-btn" title="مشاركة الشاشة"><svg class="i"><use href="#i-screen"/></svg><span>شاشة</span></button>
+                <button id="c-end" class="round-btn end" title="إنهاء"><svg class="i"><use href="#i-hangup"/></svg><span>إنهاء</span></button>
+              </div>
+              <span id="c-safety" class="call-safety" hidden></span>
+            </div>
+          </div>
+          <aside id="session-side" class="session-side" hidden>
+            <div class="side-head"><strong>الملفات</strong><button id="side-close" class="btn icon"><svg class="i"><use href="#i-x"/></svg></button></div>
+            <div id="remote-files" class="remote-files"></div>
+            <div id="transfers" class="transfers"></div>
+          </aside>
+          <aside id="chat-panel" class="chat-panel" hidden aria-label="الدردشة">
+            <div class="side-head"><strong>الدردشة</strong><div class="side-head-actions"><button id="chat-archive-open" class="btn ghost sm">الأرشيف</button><button id="chat-close" class="btn icon" title="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div></div>
+            <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form" autocomplete="off">
+              <textarea id="chat-input" rows="1" maxlength="2000" placeholder="اكتب رسالة…" dir="auto"></textarea>
+              <button id="chat-send" class="btn primary sm" type="submit">إرسال</button>
+            </form>
+          </aside>
+        </div>
+        <footer class="session-toolbar" id="toolbar">
+          <button id="call-voice" class="btn ghost"><svg class="i"><use href="#i-mic"/></svg><span>صوت</span></button>
+          <button id="call-video" class="btn ghost"><svg class="i"><use href="#i-cam"/></svg><span>فيديو</span></button>
+          <button id="chat-toggle" class="btn ghost"><svg class="i"><use href="#i-chat"/></svg><span>دردشة</span><b id="chat-badge" class="chat-badge" hidden>0</b></button>
+          <button id="ft-send" class="btn ghost"><svg class="i"><use href="#i-upload"/></svg><span>إرسال ملفات</span></button>
+          <button id="ft-list" class="btn ghost ctl-only"><svg class="i"><use href="#i-folder"/></svg><span>ملفات الجهاز</span></button>
+          <button id="host-leave" class="btn danger" hidden>إيقاف المشاركة</button>
+        </footer>
+        <audio id="audio-remote" autoplay></audio>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Incoming call -->
+<div id="incoming" class="incoming" hidden>
+  <div class="incoming-glow"></div>
+  <div class="incoming-card">
+    <span class="ring-badge"><span class="ring-pulse"></span><svg class="i"><use href="#i-phone"/></svg></span>
+    <span class="muted">مكالمة واردة</span>
+    <span class="avatar xl" id="inc-avatar">?</span>
+    <strong id="inc-who">—</strong>
+    <span class="num" id="inc-num" dir="ltr">—</span>
+    <div class="incoming-actions">
+      <button id="inc-reject" class="round-btn end"><svg class="i"><use href="#i-hangup"/></svg><span>رفض</span></button>
+      <button id="inc-accept" class="round-btn accept"><svg class="i"><use href="#i-phone"/></svg><span>رد</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root" class="modal-root" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/ui/secure.js"></script>
+<script src="/ui/sig.js"></script>
+<script src="/ui/quality.js"></script>
+<script src="/ui/chat.js"></script>
+<script src="/ui/e2e.js"></script>
+<script src="/ui/msg.js"></script>
+<script src="/ui/preflight.js"></script>
+<script src="/ui/rtc.js"></script>
+<script src="/ui/hub.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>

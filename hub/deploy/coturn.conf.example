@@ -1,0 +1,17 @@
+# coturn REST API configuration (copy to coturn.conf and change the secret).
+# The same secret must be set as TURN_SECRET for the hub.
+listening-port=3478
+fingerprint
+lt-cred-mech
+use-auth-secret
+static-auth-secret=change-me-long-random-string
+realm=persistlink
+no-cli
+no-multicast-peers
+no-loopback-peers
+min-port=49160
+max-port=49200
+# For TURN over TLS add a certificate and:
+# tls-listening-port=5349
+# cert=/etc/coturn/fullchain.pem
+# pkey=/etc/coturn/privkey.pem

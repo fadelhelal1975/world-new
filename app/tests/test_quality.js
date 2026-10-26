@@ -1,0 +1,18 @@
+const Q = require("../ui/quality.js");
+let fails = 0;
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
+const bad = { lossFrac: 0.15, rtt: 0.2, limit: "none" }, clean = { lossFrac: 0, rtt: 0.05, limit: "none" };
+let st = Q.init();
+st = Q.step(st, bad); ok(st.level === 0, "one bad sample does not change the level");
+st = Q.step(st, bad); ok(st.level === 1 && st.changed, "two bad samples step down to medium");
+st = Q.step(st, { limit: "bandwidth" }); st = Q.step(st, { limit: "bandwidth" }); ok(st.level === 2, "encoder bandwidth limit steps down to low");
+st = Q.step(st, bad); st = Q.step(st, bad); ok(st.level === 2, "never below the lowest level");
+for (let i = 0; i < 7; i++) st = Q.step(st, clean);
+ok(st.level === 2, "seven clean samples are not enough to step up");
+st = Q.step(st, clean); ok(st.level === 1 && st.changed, "eight clean samples step up one level");
+st = Q.step(st, bad); st = Q.step(st, clean); st = Q.step(st, bad);
+ok(st.level === 1, "alternating samples never flap");
+let s2 = Q.init(); for (let i = 0; i < 40; i++) s2 = Q.step(s2, clean); ok(s2.level === 0, "a clean network stays at high");
+st = Q.step(Q.init(), { rtt: 0.5 }); st = Q.step(st, { rtt: 0.5 }); ok(st.level === 1, "high round-trip time steps down");
+st = Q.step(Q.init(), { limit: "cpu" }); st = Q.step(st, { limit: "cpu" }); ok(st.level === 1, "CPU-limited encoder steps down");
+console.log(fails ? fails + " failed" : "all passed"); process.exit(fails ? 1 : 0);

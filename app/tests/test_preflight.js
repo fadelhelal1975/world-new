@@ -1,0 +1,12 @@
+const T = require("../ui/preflight.js");
+let fails = 0;
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
+const w = T.lesson("mic", { name: "NotAllowedError" }, "windows"), a = T.lesson("mic", { name: "NotAllowedError" }, "android");
+ok(/Windows/.test(w.steps.join(" ")) && /sawa/.test(a.steps.join(" ")), "denied permission: different steps for Windows and Android");
+ok(/الكاميرا/.test(T.lesson("camera", { name: "NotFoundError" }, "windows").msg), "camera wording follows the device kind");
+ok(/مشغولة/.test(T.lesson("mic", { name: "NotReadableError" }, "windows").msg), "busy device is explained");
+ok(T.lesson("mic", "quiet", "android").steps.length >= 2, "quiet microphone has steps");
+ok(T.lesson("hub", "nohub", "").steps.length >= 2, "unreachable server has steps");
+ok(T.lesson("mic", new Error("boom"), "windows").steps.includes("boom"), "unknown errors keep their message");
+ok(["NotAllowedError", "NotFoundError", "NotReadableError", "quiet", "nospeaker", "nohub"].every((n) => T.lesson("mic", n, "windows").steps.length), "every known failure has at least one step");
+console.log(fails ? fails + " failed" : "all passed"); process.exit(fails ? 1 : 0);

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sawa</title>
+<style>
+  /* Palette: #73030D red, #732F3B wine, #F2F2F2 light, #8C8C8C grey, #0D0D0D black.
+     Red is only ~1.6:1 on black, so it is used for fills (light text on it is ~10.7:1), never for text.
+     --alert is a lightened red for text/dots that must stand out on black (~5.5:1). */
+  :root { color-scheme:dark; --bg:#0D0D0D; --surface:#171717; --surface2:#1f1f1f; --fg:#F2F2F2; --muted:#8C8C8C;
+          --red:#73030D; --wine:#732F3B; --alert:#D9626F; --line:rgba(115,47,59,.45); }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px system-ui,sans-serif; }
+  #bar { display:flex; gap:8px; align-items:center; padding:8px 12px; background:var(--surface); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  input { background:var(--bg); color:var(--fg); border:1px solid var(--line); padding:6px 8px; border-radius:4px; }
+  input:focus-visible, button:focus-visible, .btn:focus-within, #screen:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+  button { padding:6px 12px; border:0; border-radius:4px; background:var(--red); color:var(--fg); cursor:pointer; }
+  button:hover, .btn:hover { background:var(--wine); }
+  #status { margin-left:auto; color:var(--muted); }
+  #status::before { content:"\25CF"; margin-right:6px; }
+  button, .btn { font:inherit; }
+  #status.ok { color:var(--fg); } #status.warn { color:var(--alert); }
+  #files { display:flex; gap:8px; align-items:center; padding:6px 12px; background:var(--surface2); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .btn { padding:6px 12px; border-radius:4px; background:var(--wine); color:var(--fg); cursor:pointer; }
+  #files button { background:var(--wine); }
+  #files button:hover { background:var(--red); }
+  #ftstatus { color:var(--muted); }
+  #screen { display:block; margin:0 auto; max-width:100%; outline:none; cursor:crosshair; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <input id="sid" placeholder="Session ID" size="38">
+  <input id="secret" type="password" placeholder="Pair secret">
+  <button id="go">Connect</button>
+  <span id="status">idle</span>
+</div>
+<div id="files">
+  <label class="btn">Upload to host <input id="upload" type="file" multiple hidden></label>
+  <button id="list">Host files</button>
+  <span id="ftstatus"></span>
+  <span id="filelist"></span>
+</div>
+<canvas id="screen" tabindex="0"></canvas>
+<script src="/ft.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("screen"), ctx = canvas.getContext("2d");
+let ws, token = null, lastSeq = 0, attempts = 0, stop = false, lastMove = 0, decoding = false;
+const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+                set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
+
+function status(text, cls = "") { const s = $("status"); s.textContent = text; s.className = cls; }
+
+function connect() {
+  if (stop) return;
+  ws = new WebSocket(location.origin.replace(/^http/, "ws"));
+  ws.onopen = () => ws.send(JSON.stringify(token
+    ? { t: "hello", role: "controller", token, lastSeq }
+    : { t: "hello", role: "controller", sessionId: $("sid").value.trim(), secret: $("secret").value }));
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.t === "welcome") { token = m.token; attempts = 0; store.set("pl_token", token); store.set("pl_sid", m.sessionId);
+      status(m.resumed ? "resumed" : "connected", "ok"); }
+    else if (m.t === "ping") ws.send('{"t":"pong"}');
+    else if (m.t === "peer") {
+      status(m.state === "up" ? "host online" : "host offline - waiting", m.state === "up" ? "ok" : "warn");
+      if (m.state === "up") for (const s of senders.values()) s.offer(); // link is back: resume uploads
+    }
+    else if (m.t === "error") { status("error: " + m.reason, "warn"); if (/token/.test(m.reason)) token = null; }
+    else if (m.t === "data") {
+      if (m.seq) { if (m.seq <= lastSeq) return; lastSeq = m.seq; ws.send(JSON.stringify({ t: "ack", seq: m.seq })); }
+      const p = m.payload;
+      if (p && typeof p.k === "string" && p.k.startsWith("ft-")) return onFt(p);
+      if (p && p.k === "frame") {
+        if (decoding) return; // still busy with the previous frame (slow phone): skip, never queue
+        decoding = true;
+        const img = new Image();
+        img.onerror = () => { decoding = false; };
+        img.onload = () => { canvas.width = p.w; canvas.height = p.h; ctx.drawImage(img, 0, 0); decoding = false; };
+        img.src = "data:image/jpeg;base64," + p.jpg;
+      }
+    }
+  };
+  ws.onclose = () => {
+    if (stop) return;
+    const d = Math.min(1000 * 2 ** attempts++, 30000);
+    status(`link lost - retry in ${d / 1000}s`, "warn");
+    setTimeout(connect, d);
+  };
+}
+
+function sendInput(payload) {   // volatile: dropped while offline, never replayed
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ t: "data", payload, reliable: false }));
+}
+const norm = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+
+canvas.addEventListener("mousemove", (e) => { const n = performance.now(); if (n - lastMove < 40) return; lastMove = n; sendInput({ k: "mouse", type: "move", ...norm(e) }); });
+canvas.addEventListener("mousedown", (e) => { canvas.focus(); sendInput({ k: "mouse", type: "down", button: e.button, ...norm(e) }); });
+canvas.addEventListener("mouseup", (e) => sendInput({ k: "mouse", type: "up", button: e.button, ...norm(e) }));
+canvas.addEventListener("wheel", (e) => { e.preventDefault(); sendInput({ k: "mouse", type: "wheel", dy: e.deltaY / 40, ...norm(e) }); }, { passive: false });
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("keydown", (e) => { e.preventDefault(); sendInput({ k: "key", key: e.key, down: true }); });
+canvas.addEventListener("keyup", (e) => { e.preventDefault(); sendInput({ k: "key", key: e.key, down: false }); });
+
+// ---- file transfer (resumable; protocol in ft.js) ----
+const senders = new Map();
+const ftSay = (t) => { $("ftstatus").textContent = t; };
+const pct = (a, b) => (b ? Math.floor((a / b) * 100) : 100) + "%";
+function sendReliable(payload) { // lost sends are fine: the offer is repeated whenever the host comes back
+  try { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ t: "data", payload, reliable: true })); } catch {}
+}
+const receiver = new PLFT.Receiver(sendReliable, (m) => {
+  const s = { parts: [], written: 0,
+    write(_o, u8) { s.parts.push(u8); s.written += u8.length; },
+    finish() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(s.parts));
+      a.download = m.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); ftSay("downloaded " + m.name); } };
+  return s;
+}, (_id, name, written, size) => ftSay("downloading " + name + " " + pct(written, size)));
+
+function onFt(p) {
+  if (p.k === "ft-files") {
+    const box = $("filelist"); box.textContent = p.files.length ? "" : "(share folder is empty)";
+    for (const f of p.files) { const b = document.createElement("button");
+      b.textContent = f.name + " (" + (f.size / 1048576).toFixed(1) + " MB)";
+      b.onclick = () => sendReliable({ k: "ft-get", name: f.name }); box.appendChild(b); }
+  } else if (p.k === "ft-offer" || p.k === "ft-chunk") receiver.onMsg(p);
+  else { const s = senders.get(p.id); if (s) s.onMsg(p); }
+}
+async function sha1hex(text) {
+  const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+$("list").onclick = () => sendReliable({ k: "ft-list" });
+$("upload").onchange = async (e) => {
+  for (const file of e.target.files) {
+    const id = await sha1hex(file.name + "|" + file.size + "|" + file.lastModified);
+    const s = new PLFT.Sender(sendReliable, { id, name: file.name, size: file.size,
+      read: async (off, len) => new Uint8Array(await file.slice(off, off + len).arrayBuffer()) },
+      (a, b) => ftSay("uploading " + file.name + " " + pct(a, b)));
+    senders.set(id, s);
+    s.finished.then(() => ftSay("uploaded " + file.name), (err) => ftSay("upload failed: " + err.message));
+    s.offer();
+  }
+  e.target.value = "";
+};
+
+$("go").onclick = () => { stop = false; token = null; lastSeq = 0; if (ws) ws.close(); connect(); };
+$("sid").value = store.get("pl_sid") || "";
+// QR login: #s=<session>&k=<secret>. The fragment never reaches the server; it is removed from the address bar at once.
+const qr = new URLSearchParams(location.hash.slice(1));
+if (qr.get("s") && qr.get("k")) {
+  $("sid").value = qr.get("s"); $("secret").value = qr.get("k");
+  history.replaceState(null, "", location.pathname);
+  $("go").click();
+} else if (store.get("pl_token") && $("sid").value) { token = store.get("pl_token"); status("resuming..."); connect(); }
+</script>
+</body>
+</html>

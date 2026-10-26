@@ -1,0 +1,7 @@
+{$DOMAIN} {
+	# no access log: nothing about who connected is written to disk
+	log {
+		output discard
+	}
+	reverse_proxy hub:8080
+}
